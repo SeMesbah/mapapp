@@ -1,9 +1,13 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideA2UI, BasicCatalog } from '@a2ui/angular';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(), provideClientHydration(),
-    
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withFetch()),
+    provideA2UI(() => ({
+      catalogs: [new BasicCatalog()]
+    }))
   ]
 };
